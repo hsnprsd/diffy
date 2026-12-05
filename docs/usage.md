@@ -251,8 +251,7 @@ remain enabled.
 
 ## Open a file in your editor
 
-[Configure your editor](configuration.md#editor) using the `editor` setting or the
-`EDITOR` environment variable before opening a file.
+[Configure your editor](configuration.md#editor) using the `EDITOR` environment variable before opening a file.
 
 Press **`e`** in the Files pane to open the selected file at its first hunk.
 In the Diff pane, **`e`** opens at the first visible hunk, including a partially

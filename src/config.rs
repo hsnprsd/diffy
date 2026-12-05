@@ -16,7 +16,6 @@ use crate::{keymap::Keymap, theme::Theme};
 pub struct Config {
     pub keymap: Keymap,
     pub theme: Theme,
-    pub editor: Option<String>,
 }
 
 impl Config {
@@ -81,12 +80,10 @@ mod tests {
         let path = dir.path().join("config.toml");
         let config = Config::load_from(&path).unwrap();
         assert_eq!(config.keymap, Keymap::Standard);
-        assert_eq!(config.editor, None);
         assert_eq!(config.theme, Theme::Default);
         fs::write(&path, "# Defaults\n").unwrap();
         let config = Config::load_from(&path).unwrap();
         assert_eq!(config.keymap, Keymap::Standard);
-        assert_eq!(config.editor, None);
         assert_eq!(config.theme, Theme::Default);
     }
 
@@ -101,31 +98,18 @@ mod tests {
     }
 
     #[test]
-    fn config_selects_each_builtin_theme_alongside_keymap_and_editor() {
+    fn config_selects_each_builtin_theme_alongside_keymap() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("config.toml");
         for (name, theme) in Theme::ALL {
             fs::write(
                 &path,
-                format!("theme = {name:?}\nkeymap = \"vim\"\neditor = \"nvim -f\"\n"),
+                format!("theme = {name:?}\nkeymap = \"vim\"\n"),
             )
             .unwrap();
             let config = Config::load_from(&path).unwrap();
             assert_eq!(config.theme, theme, "{name}");
             assert_eq!(config.keymap, Keymap::Vim);
-            assert_eq!(config.editor.as_deref(), Some("nvim -f"));
-        }
-    }
-
-    #[test]
-    fn config_preserves_editor_commands_alongside_the_keymap() {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("config.toml");
-        for editor in ["nvim", "code --wait", "'/opt/my editor/nvim' -f", ""] {
-            fs::write(&path, format!("keymap = \"vim\"\neditor = {editor:?}\n")).unwrap();
-            let config = Config::load_from(&path).unwrap();
-            assert_eq!(config.keymap, Keymap::Vim);
-            assert_eq!(config.editor.as_deref(), Some(editor));
         }
     }
 

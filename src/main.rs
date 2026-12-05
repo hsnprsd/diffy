@@ -46,7 +46,7 @@ fn main() -> Result<()> {
                  Config: $XDG_CONFIG_HOME/diffy/config.toml (default ~/.config/diffy/config.toml).\n\
                  Set keymap = \"vim\" for Vim-style keys; the default is \"standard\".\n\
                  Set theme = \"dracula\" to select one of 10 built-in themes.\n\
-                 Set editor = \"nvim\" to override $EDITOR.\n\
+                 Set $EDITOR to choose your editor.\n\
                  Pull is fast-forward only. Staging/unstaging never changes working-tree files."
             );
             return Ok(());
@@ -101,7 +101,7 @@ fn main() -> Result<()> {
                         app.worktree_popup.as_mut().unwrap().error = Some(format!("{error:#}"));
                     }
                     if let Some(request) = app.edit_request.take() {
-                        edit_file(request, config.editor.as_deref(), &mut app, &mut terminal)?;
+                        edit_file(request, &mut app, &mut terminal)?;
                     }
                     dirty = true;
                 }
@@ -137,11 +137,10 @@ fn switch_worktree(path: &Path, app: &mut App, watcher: &mut Watcher) -> Result<
 
 fn edit_file(
     request: editor::EditRequest,
-    configured_editor: Option<&str>,
     app: &mut App,
     terminal: &mut ratatui::DefaultTerminal,
 ) -> Result<()> {
-    let mut command = match request.command(&app.repo.root, configured_editor) {
+    let mut command = match request.command(&app.repo.root) {
         Ok(command) => command,
         Err(error) => {
             app.error = Some(format!("Editor: {error:#}"));
