@@ -227,7 +227,7 @@ mod tests {
         app.resize_diff(100, 8);
         app.scroll = 5;
         key(&mut app, KeyCode::Char('w'));
-        key(&mut app, KeyCode::Char('j'));
+        key(&mut app, KeyCode::Down);
         key(&mut app, KeyCode::Enter);
         let path = app.worktree_request.take().unwrap();
         switch_worktree(&path, &mut app, &mut watcher).unwrap();
@@ -320,7 +320,7 @@ mod tests {
         key(&mut app, KeyCode::Esc); // Close the completed operation's output.
         app.set_diff_mode(DiffMode::Unified);
         key(&mut app, KeyCode::Char('w'));
-        key(&mut app, KeyCode::Char('g'));
+        key(&mut app, KeyCode::Home);
         key(&mut app, KeyCode::Enter);
         let path = app.worktree_request.take().unwrap();
         switch_worktree(&path, &mut app, &mut watcher).unwrap();
