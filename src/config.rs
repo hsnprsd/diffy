@@ -40,15 +40,17 @@ impl Config {
 }
 
 fn config_path(config_home: Option<OsString>, home: Option<OsString>) -> Option<PathBuf> {
-    let base = config_home
-        .map(PathBuf::from)
-        .filter(|path| path.is_absolute())
-        .or_else(|| {
-            home.map(PathBuf::from)
-                .filter(|path| path.is_absolute())
-                .map(|home| home.join(".config"))
-        })?;
-    Some(base.join("diffy/config.toml"))
+    if let Some(path) = config_home.map(PathBuf::from) {
+        if path.is_absolute() {
+            return Some(path.join("diffy/config.toml"));
+        }
+    }
+
+    let home = PathBuf::from(home?);
+    if !home.is_absolute() {
+        return None;
+    }
+    Some(home.join(".config/diffy/config.toml"))
 }
 
 #[cfg(test)]
