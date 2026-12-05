@@ -39,13 +39,12 @@ fn main() -> Result<()> {
                  Standard keys: Enter inspect diff · Esc back to files · ↑/↓ move\n\
                        Space stage/unstage file or hunk · c commit · p pull · P push\n\
                        w worktrees · e open editor · [/] hunks · ? help · q quit\n\
-                       v toggle unified / side-by-side diff · t next theme\n\n\
+                       v toggle unified / side-by-side diff\n\n\
                  Git output opens automatically: ↑/↓ or PgUp/PgDn scroll · Esc cancel running / close completed.\n\
                  Commit popup: Ctrl+S commit · Enter newline · Esc cancel.\n\
                  Worktree picker: Enter switch · Delete delete · r refresh · Esc close.\n\
                  Config: $XDG_CONFIG_HOME/diffy/config.toml (default ~/.config/diffy/config.toml).\n\
                  Set keymap = \"vim\" for Vim-style keys; the default is \"standard\".\n\
-                 Set theme = \"dracula\" to select one of 10 built-in themes.\n\
                  Set $EDITOR to choose your editor.\n\
                  Pull is fast-forward only. Staging/unstaging never changes working-tree files."
             );
@@ -70,7 +69,7 @@ fn main() -> Result<()> {
         bail!("An interactive terminal is required. See diffy --help");
     }
     let mut watcher = Watcher::new(&repo).context("Could not watch repository")?;
-    let mut app = App::with_theme(repo, config.theme)?;
+    let mut app = App::with_theme(repo, theme::Theme::default())?;
     app.keymap = config.keymap;
 
     // Ratatui's panic hook and this guard both restore the terminal on exit.
@@ -219,9 +218,8 @@ mod tests {
         let linked_index = fs::read(linked_repo.git_dir.join("index")).unwrap();
         let main_head = fs::read(repo.git_dir.join("refs/heads/main")).unwrap();
         let mut watcher = Watcher::new(&repo).unwrap();
-        let theme = theme::Theme::GithubLight;
-        let mut app = App::with_theme(repo.clone(), theme::Theme::SolarizedLight).unwrap();
-        key(&mut app, KeyCode::Char('t'));
+        let theme = theme::Theme::Default;
+        let mut app = App::with_theme(repo.clone(), theme).unwrap();
         assert_eq!(app.theme(), theme);
         app.focus = Focus::Diff;
         app.keymap = keymap::Keymap::Vim;
