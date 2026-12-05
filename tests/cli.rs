@@ -64,11 +64,7 @@ fn config_is_loaded_from_xdg_or_home_before_starting_the_ui() {
             assert!(output.status.success());
         }
         for preset in ["standard", "vim"] {
-            std::fs::write(
-                &path,
-                format!("keymap = \"{preset}\"\neditor = \"nvim -f\"\n"),
-            )
-            .unwrap();
+            std::fs::write(&path, format!("keymap = \"{preset}\"\n")).unwrap();
             let output = command.output().unwrap();
             assert!(
                 String::from_utf8_lossy(&output.stderr).contains("Not inside a Git working tree")
@@ -78,7 +74,7 @@ fn config_is_loaded_from_xdg_or_home_before_starting_the_ui() {
 }
 
 #[test]
-fn unknown_theme_reports_the_config_path_and_builtin_names_before_startup() {
+fn removed_theme_setting_reports_the_config_path_before_startup() {
     let dir = tempfile::tempdir().unwrap();
     let config_dir = dir.path().join("diffy");
     std::fs::create_dir_all(&config_dir).unwrap();
@@ -93,9 +89,7 @@ fn unknown_theme_reports_the_config_path_and_builtin_names_before_startup() {
     assert!(!output.status.success());
     for expected in [
         format!("Invalid config in {}", path.display()),
-        "unknown variant `custom`".into(),
-        "`default`".into(),
-        "`github-light`".into(),
+        "unknown field `theme`".into(),
     ] {
         assert!(error.contains(&expected), "{error}");
     }

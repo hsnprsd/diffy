@@ -48,7 +48,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             Style::default().bold(),
         ),
         Span::styled(
-            format!("  /  {}  ·  {}", safe_text(&app.branch), app.theme().name()),
+            format!("  /  {}", safe_text(&app.branch)),
             Style::default().fg(palette.muted),
         ),
     ]);
@@ -824,7 +824,6 @@ fn help(frame: &mut Frame, area: Rect, keymap: Keymap, palette: &Palette) {
             )
         )),
         Line::raw("v                   Toggle unified / side-by-side diff"),
-        Line::raw("t                   Cycle through built-in themes"),
         Line::raw("Space               Stage/unstage file (Files) or hunk (Diff)"),
         Line::raw("c                   Commit changes (message popup)"),
         Line::raw("p / P               Pull (fast-forward only) / push branch"),
@@ -930,7 +929,6 @@ mod tests {
                 let mut terminal = Terminal::new(TestBackend::new(140, 30)).unwrap();
                 terminal.draw(|frame| draw(frame, &mut app)).unwrap();
                 let buffer = terminal.backend().buffer();
-                assert!(screen(&terminal).contains(name));
                 assert!(screen(&terminal).contains("? help"));
                 assert_eq!(buffer[(1, 0)].fg, palette.bg, "{name}");
                 assert_eq!(buffer[(1, 0)].bg, palette.accent, "{name}");
@@ -957,7 +955,6 @@ mod tests {
                     );
                 }
             }
-            app.handle_key(KeyEvent::new(KeyCode::Char('t'), KeyModifiers::NONE));
         }
         assert_eq!(app.theme(), Theme::Default);
     }
@@ -1040,7 +1037,6 @@ mod tests {
             }
             assert!(text.contains("Enter / Esc         Inspect diff / return to files"));
             for action in [
-                "Cycle through built-in themes",
                 "Choose a worktree",
                 "Toggle unified",
                 "Pull (fast-forward only)",

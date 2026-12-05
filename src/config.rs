@@ -9,13 +9,12 @@ use std::{
 use anyhow::{Context, Result};
 use serde::Deserialize;
 
-use crate::{keymap::Keymap, theme::Theme};
+use crate::keymap::Keymap;
 
 #[derive(Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
     pub keymap: Keymap,
-    pub theme: Theme,
 }
 
 impl Config {
@@ -80,11 +79,9 @@ mod tests {
         let path = dir.path().join("config.toml");
         let config = Config::load_from(&path).unwrap();
         assert_eq!(config.keymap, Keymap::Standard);
-        assert_eq!(config.theme, Theme::Default);
         fs::write(&path, "# Defaults\n").unwrap();
         let config = Config::load_from(&path).unwrap();
         assert_eq!(config.keymap, Keymap::Standard);
-        assert_eq!(config.theme, Theme::Default);
     }
 
     #[test]
@@ -94,22 +91,6 @@ mod tests {
         for (value, keymap) in [("standard", Keymap::Standard), ("vim", Keymap::Vim)] {
             fs::write(&path, format!("keymap = \"{value}\"\n")).unwrap();
             assert_eq!(Config::load_from(&path).unwrap().keymap, keymap);
-        }
-    }
-
-    #[test]
-    fn config_selects_each_builtin_theme_alongside_keymap() {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("config.toml");
-        for (name, theme) in Theme::ALL {
-            fs::write(
-                &path,
-                format!("theme = {name:?}\nkeymap = \"vim\"\n"),
-            )
-            .unwrap();
-            let config = Config::load_from(&path).unwrap();
-            assert_eq!(config.theme, theme, "{name}");
-            assert_eq!(config.keymap, Keymap::Vim);
         }
     }
 

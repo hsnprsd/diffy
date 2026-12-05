@@ -52,7 +52,6 @@ These shortcuts are shared by both presets:
 | Key | Action |
 | --- | --- |
 | `v` | Toggle unified (inline) / side-by-side diff |
-| `t` | Cycle through the 10 built-in themes (active name appears in the header) |
 | `Space` | Stage an unstaged entry / unstage a staged entry: whole file in Files, first visible hunk in Diff |
 | `w` | Choose a worktree to review |
 | `c` | Open the commit-message popup (staged changes, or all changes if nothing is staged) |
@@ -87,11 +86,6 @@ reference.
 The focused pane has a heavier, accent-colored border and a bold title. Below
 80 columns, only the focused pane is shown; `Enter` opens Diff and `Esc` returns
 to Files. Closing a popup does not change the underlying pane focus.
-
-Press `t` from either pane to change themes immediately, including syntax and diff
-colors. Cycling wraps from the last theme to the first. The choice stays active
-for the session, including worktree switches; the next launch uses your configured
-startup theme. See [themes](configuration.md#theme) for the list and setup.
 
 ## Toggle diff layouts
 
