@@ -933,22 +933,20 @@ mod tests {
 
     #[test]
     fn output_navigation_uses_only_the_active_preset() {
-        for (keymap, keys, inactive) in [
-            (
-                Keymap::Standard,
-                [
-                    KeyCode::Home,
-                    KeyCode::Down,
-                    KeyCode::PageDown,
-                    KeyCode::Up,
-                    KeyCode::PageUp,
-                    KeyCode::Right,
-                    KeyCode::Left,
-                    KeyCode::End,
-                ],
-                KeyCode::Char('j'),
-            ),
-        ] {
+        for (keymap, keys, inactive) in [(
+            Keymap::Standard,
+            [
+                KeyCode::Home,
+                KeyCode::Down,
+                KeyCode::PageDown,
+                KeyCode::Up,
+                KeyCode::PageUp,
+                KeyCode::Right,
+                KeyCode::Left,
+                KeyCode::End,
+            ],
+            KeyCode::Char('j'),
+        )] {
             let (_dir, repo) = repo();
             let mut app = App::new(repo).unwrap();
             app.keymap = keymap;
@@ -1011,9 +1009,7 @@ mod tests {
 
     #[test]
     fn vertical_navigation_uses_the_focused_pane_in_both_presets() {
-        for (keymap, down, up) in [
-            (Keymap::Standard, KeyCode::Down, KeyCode::Up),
-        ] {
+        for (keymap, down, up) in [(Keymap::Standard, KeyCode::Down, KeyCode::Up)] {
             let (dir, repo) = repo();
             for path in ["a.txt", "b.txt"] {
                 std::fs::write(dir.path().join(path), "line\n".repeat(30)).unwrap();

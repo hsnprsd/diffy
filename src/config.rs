@@ -92,11 +92,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("config.toml");
         for (name, theme) in Theme::ALL {
-            fs::write(
-                &path,
-                format!("theme = {name:?}\neditor = \"nvim -f\"\n"),
-            )
-            .unwrap();
+            fs::write(&path, format!("theme = {name:?}\neditor = \"nvim -f\"\n")).unwrap();
             let config = Config::load_from(&path).unwrap();
             assert_eq!(config.theme, theme, "{name}");
             assert_eq!(config.editor.as_deref(), Some("nvim -f"));

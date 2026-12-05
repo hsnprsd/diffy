@@ -1017,14 +1017,12 @@ mod tests {
         let (_dir, repo) = repo();
         let mut app = App::new(repo).unwrap();
         let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
-        for (keymap, help_keys, delete, output_keys) in [
-            (
-                Keymap::Standard,
-                ["↓/↑", "PgUp/PgDn", "Home/End"],
-                "Delete delete",
-                "↑/↓ scroll · PgUp/PgDn page · Home/End · ←/→ horizontal",
-            ),
-        ] {
+        for (keymap, help_keys, delete, output_keys) in [(
+            Keymap::Standard,
+            ["↓/↑", "PgUp/PgDn", "Home/End"],
+            "Delete delete",
+            "↑/↓ scroll · PgUp/PgDn page · Home/End · ←/→ horizontal",
+        )] {
             app.keymap = keymap;
             app.show_help = true;
             terminal.draw(|frame| draw(frame, &mut app)).unwrap();
@@ -1410,9 +1408,7 @@ mod tests {
 
     #[test]
     fn inspect_and_return_preserve_position_in_both_presets_and_terminal_layouts() {
-        for (keymap, down) in [
-            (Keymap::Standard, KeyCode::Down),
-        ] {
+        for (keymap, down) in [(Keymap::Standard, KeyCode::Down)] {
             for width in [60, 120] {
                 let (dir, repo) = repo();
                 std::fs::write(dir.path().join("file.txt"), "line\n".repeat(80)).unwrap();
