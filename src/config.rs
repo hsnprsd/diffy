@@ -44,8 +44,9 @@ fn config_path(config_home: Option<OsString>, home: Option<OsString>) -> Option<
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
         .or_else(|| {
-            home.filter(|path| !path.is_empty())
-                .map(|home| PathBuf::from(home).join(".config"))
+            home.map(PathBuf::from)
+                .filter(|path| path.is_absolute())
+                .map(|home| home.join(".config"))
         })?;
     Some(base.join("diffy/config.toml"))
 }
@@ -73,6 +74,7 @@ mod tests {
             Some(xdg.join("diffy/config.toml"))
         );
         assert_eq!(config_path(None, None), None);
+        assert_eq!(config_path(None, Some("relative".into())), None);
     }
 
     #[test]
