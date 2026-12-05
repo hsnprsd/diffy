@@ -6,26 +6,13 @@
 
 Diffy reads `$XDG_CONFIG_HOME/diffy/config.toml`, falling back to
 `~/.config/diffy/config.toml` when `XDG_CONFIG_HOME` is unset, empty, or relative.
-A missing config file uses the defaults: the standard keymap, the `default` theme,
+A missing config file uses the defaults: the `default` theme,
 and `$EDITOR`.
 
-## Keymap
-
-To use Vim-style navigation, create the config file with:
-
-```toml
-keymap = "vim"
-```
-
-Use `keymap = "standard"` to select the default explicitly. Restart diffy to apply
-your settings.
-
-Invalid TOML, unknown settings, and unknown preset names report an error with the
-config path before the terminal UI starts. In-app help and popup hints show only
-the active preset's shortcuts; the preset stays active when reviewing another
-worktree.
-
-See the [keyboard reference](usage.md#keyboard-shortcuts) for both presets.
+Invalid TOML and unknown settings report an error with the config path before
+the terminal UI starts. See the [keyboard reference](usage.md#keyboard-shortcuts).
+The former `keymap` setting is no longer supported and must be removed from
+existing configuration files.
 
 ## Theme
 
@@ -62,11 +49,10 @@ use `t` to switch themes without restarting.
 Names are case-sensitive. Unknown names report an error with the config path
 before the terminal UI starts. Custom themes and color overrides are not supported.
 
-Theme, keymap, and editor settings can be combined:
+Theme and editor settings can be combined:
 
 ```toml
 theme = "github-light"
-keymap = "vim"
 editor = "nvim"
 ```
 

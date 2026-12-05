@@ -1,12 +1,8 @@
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use serde::Deserialize;
-
-#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "lowercase")]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Keymap {
     #[default]
     Standard,
-    Vim,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -107,15 +103,6 @@ impl Keymap {
             (Self::Standard, Left) => (ArrowLeft, "←"),
             (Self::Standard, Right) => (ArrowRight, "→"),
             (Self::Standard, DeleteWorktree) => (Delete, "Delete"),
-            (Self::Vim, Down) => (Char('j'), "j"),
-            (Self::Vim, Up) => (Char('k'), "k"),
-            (Self::Vim, PageDown) => (Char('d'), "d"),
-            (Self::Vim, PageUp) => (Char('u'), "u"),
-            (Self::Vim, First) => (Char('g'), "g"),
-            (Self::Vim, Last) => (Char('G'), "G"),
-            (Self::Vim, Left) => (Char('h'), "h"),
-            (Self::Vim, Right) => (Char('l'), "l"),
-            (Self::Vim, DeleteWorktree) => (Char('D'), "D"),
             (_, Stage) => (Char(' '), "Space"),
             (_, Commit) => (Char('c'), "c"),
             (_, Pull) => (Char('p'), "p"),
@@ -142,7 +129,7 @@ mod tests {
 
     #[test]
     fn every_action_has_exactly_one_unique_binding_in_each_preset() {
-        for keymap in [Keymap::Standard, Keymap::Vim] {
+        for keymap in [Keymap::Standard] {
             for (index, action) in ACTIONS.into_iter().enumerate() {
                 let code = keymap.binding(action).0;
                 assert_eq!(
@@ -174,10 +161,7 @@ mod tests {
             (Action::Right, KeyCode::Right, KeyCode::Char('l')),
             (Action::DeleteWorktree, KeyCode::Delete, KeyCode::Char('D')),
         ] {
-            for (keymap, active, inactive) in [
-                (Keymap::Standard, standard, vim),
-                (Keymap::Vim, vim, standard),
-            ] {
+            for (keymap, active, inactive) in [(Keymap::Standard, standard, vim)] {
                 assert_eq!(
                     keymap.action(KeyEvent::new(active, KeyModifiers::NONE)),
                     Some(action)
@@ -192,7 +176,7 @@ mod tests {
 
     #[test]
     fn modifiers_and_removed_aliases_do_not_create_extra_shortcuts() {
-        for keymap in [Keymap::Standard, Keymap::Vim] {
+        for keymap in [Keymap::Standard] {
             for code in [
                 KeyCode::Tab,
                 KeyCode::BackTab,

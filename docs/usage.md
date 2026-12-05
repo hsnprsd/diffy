@@ -4,7 +4,7 @@
 
 - [Reading changes](#what-the-changes-view-compares)
 - [Keyboard shortcuts](#keyboard-shortcuts)
-- [Configuration and Vim keys](configuration.md)
+- [Configuration](configuration.md)
 - [Diff layouts](#toggle-diff-layouts)
 - [Switching worktrees](#review-another-worktree)
 - [Deleting worktrees](#delete-an-obsolete-worktree)
@@ -30,24 +30,22 @@ against the index's “ours” stage.
 
 ## Keyboard shortcuts
 
-Each action has one shortcut in the active preset. The default is **standard**;
-the built-in **vim** preset replaces navigation and worktree-deletion keys rather
-than adding aliases. In both presets, `Enter` opens the selected file's diff for
+Each action has one shortcut. `Enter` opens the selected file's diff for
 inspection, and `Esc` returns to Files without resetting the reading position.
 
-| Standard | Vim | Action |
-| --- | --- | --- |
-| `↓` | `j` | Select the next file / scroll down |
-| `↑` | `k` | Select the previous file / scroll up |
-| `PageDown` | `d` | Page down |
-| `PageUp` | `u` | Page up |
-| `Home` | `g` | First row or file |
-| `End` | `G` | Last row or file; resume following Git output |
-| `←` | `h` | Scroll Git output left |
-| `→` | `l` | Scroll Git output right |
-| `Delete` | `D` | Request deletion of the selected worktree (picker only) |
+| Key | Action |
+| --- | --- |
+| `↓` | Select the next file / scroll down |
+| `↑` | Select the previous file / scroll up |
+| `PageDown` | Page down |
+| `PageUp` | Page up |
+| `Home` | First row or file |
+| `End` | Last row or file; resume following Git output |
+| `←` | Scroll Git output left |
+| `→` | Scroll Git output right |
+| `Delete` | Request deletion of the selected worktree (picker only) |
 
-These shortcuts are shared by both presets:
+Other shortcuts:
 
 | Key | Action |
 | --- | --- |
@@ -71,8 +69,8 @@ These shortcuts are shared by both presets:
 | `Ctrl+U` | Clear the commit message |
 
 Commit-message editing uses ordinary text input, arrow keys, Home/End, and
-Backspace/Delete in both presets; it does not enter a Vim editing mode.
-`Tab`, `Shift+Tab`, `F1`, `Ctrl+C`, and inactive-preset navigation keys are not aliases.
+Backspace/Delete. It does not enter a Vim editing mode.
+`Tab`, `Shift+Tab`, `F1`, and `Ctrl+C` are not aliases.
 
 Long diff lines wrap automatically to the pane width, preserving highlighting and
 keeping continuation lines aligned beneath the code. Line numbers and change
@@ -120,10 +118,9 @@ the pane automatically restores side-by-side without changing your preference.
 
 Press **`w`** to open the worktree picker. It lists this repository's main and
 linked worktrees with their branch (or detached HEAD), full path, and any locked
-or prunable status. **`*`** marks the current worktree. Use **`↑`/`↓`** in the
-standard preset (**`k`/`j`** in Vim) to select one, then **`Enter`** to switch;
-**`Esc`** cancels. PageUp/PageDown and Home/End navigate longer lists in standard;
-Vim uses `u`/`d` and `g`/`G`.
+or prunable status. **`*`** marks the current worktree. Use **`↑`/`↓`** to select
+one, then **`Enter`** to switch; **`Esc`** cancels. PageUp/PageDown and Home/End
+navigate longer lists.
 The list is refreshed each time it opens; press **`r`** to reload it while open.
 Worktree discovery uses Git 2.36+'s NUL-delimited output to preserve unusual paths.
 
@@ -143,8 +140,8 @@ or refresh the list. Bare repositories are not selectable.
 
 ## Delete an obsolete worktree
 
-In the worktree picker, select a worktree and press **`Delete`** in the standard
-preset (**`D`** in Vim). The confirmation shows its branch and full path.
+In the worktree picker, select a worktree and press **`Delete`**. The confirmation
+shows its branch and full path.
 Press **`y`** to delete it, or **`Esc`** to cancel; Enter does not confirm.
 Deletion removes the worktree's directory **including ignored files**, and its Git registration, but **keeps its
 branch**. Commits reachable only through a detached HEAD can eventually be
@@ -222,11 +219,10 @@ arrives. Pull/push explicitly enable Git's progress output. After completion the
 result changes to **Committed**, **Pulled**, or **Pushed to REMOTE (BRANCH)**,
 rather than leaving a running-operation label behind.
 
-In the output popup, the standard preset uses **`↑`/`↓`** to scroll,
+In the output popup, use **`↑`/`↓`** to scroll,
 **`PageUp`/`PageDown`** to page, **`Home`** to go to the beginning, **`End`** to
 resume following new output, and **`←`/`→`** to scroll horizontally.
-The Vim preset uses **`k`/`j`**, **`u`/`d`**, **`g`**, **`G`**, and **`h`/`l`**
-respectively. Scrolling up pauses following so incoming output does not move the
+Scrolling up pauses following so incoming output does not move the
 text you are reading.
 Press **`Esc`** while a command is running to cancel it. The popup shows
 **Cancelling…** while Git stops, then **Git operation cancelled**; output and any
@@ -258,7 +254,7 @@ Press **`e`** in the Files pane to open the selected file at its first hunk.
 In the Diff pane, **`e`** opens at the first visible hunk, including a partially
 visible hunk whose header has scrolled offscreen. The editor opens at the hunk's
 first new-file line (including context), not the first visible row. Scrolling
-with `↑`/`↓` (`k`/`j` in Vim) does not add a cursor. Notices without hunks or hunks
+with `↑`/`↓` does not add a cursor. Notices without hunks or hunks
 without new-file line numbers open at line 1.
 
 Diffy waits for the editor to exit, restores the interface, and refreshes the diff.

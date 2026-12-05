@@ -1024,12 +1024,6 @@ mod tests {
                 "Delete delete",
                 "↑/↓ scroll · PgUp/PgDn page · Home/End · ←/→ horizontal",
             ),
-            (
-                Keymap::Vim,
-                ["j/k", "u/d", "g/G"],
-                "D delete",
-                "k/j scroll · u/d page · g/G · h/l horizontal",
-            ),
         ] {
             app.keymap = keymap;
             app.show_help = true;
@@ -1418,7 +1412,6 @@ mod tests {
     fn inspect_and_return_preserve_position_in_both_presets_and_terminal_layouts() {
         for (keymap, down) in [
             (Keymap::Standard, KeyCode::Down),
-            (Keymap::Vim, KeyCode::Char('j')),
         ] {
             for width in [60, 120] {
                 let (dir, repo) = repo();

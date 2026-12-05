@@ -37,7 +37,7 @@ worktrees, editor actions, and troubleshooting.
 
 ## Configuration guide
 
-See the [configuration guide](docs/configuration.md) for themes, keymaps, and editor setup.
+See the [configuration guide](docs/configuration.md) for themes and editor setup.
 
 ## Contributing
 

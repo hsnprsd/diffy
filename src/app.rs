@@ -867,7 +867,7 @@ mod tests {
 
     #[test]
     fn enter_inspects_and_escape_returns_in_both_presets() {
-        for keymap in [Keymap::Standard, Keymap::Vim] {
+        for keymap in [Keymap::Standard] {
             let (dir, repo) = repo();
             std::fs::write(dir.path().join("a.txt"), "line\n".repeat(30)).unwrap();
             let mut app = App::new(repo).unwrap();
@@ -903,7 +903,7 @@ mod tests {
 
     #[test]
     fn popup_keys_do_not_change_underlying_diff_focus() {
-        for keymap in [Keymap::Standard, Keymap::Vim] {
+        for keymap in [Keymap::Standard] {
             let (dir, repo) = repo();
             std::fs::write(dir.path().join("a.txt"), "line\n").unwrap();
             let mut app = App::new(repo).unwrap();
@@ -948,20 +948,6 @@ mod tests {
                 ],
                 KeyCode::Char('j'),
             ),
-            (
-                Keymap::Vim,
-                [
-                    KeyCode::Char('g'),
-                    KeyCode::Char('j'),
-                    KeyCode::Char('d'),
-                    KeyCode::Char('k'),
-                    KeyCode::Char('u'),
-                    KeyCode::Char('l'),
-                    KeyCode::Char('h'),
-                    KeyCode::Char('G'),
-                ],
-                KeyCode::Down,
-            ),
         ] {
             let (_dir, repo) = repo();
             let mut app = App::new(repo).unwrap();
@@ -1003,11 +989,11 @@ mod tests {
     }
 
     #[test]
-    fn vim_commit_editor_inserts_navigation_letters_as_text() {
+    fn commit_editor_inserts_navigation_letters_as_text() {
         let (dir, repo) = repo();
         std::fs::write(dir.path().join("file.txt"), "changes\n").unwrap();
         let mut app = App::new(repo).unwrap();
-        app.keymap = Keymap::Vim;
+        app.keymap = Keymap::Standard;
         app.handle_key(key('c'));
         for ch in "hjkludgG".chars() {
             app.handle_key(key(ch));
@@ -1027,7 +1013,6 @@ mod tests {
     fn vertical_navigation_uses_the_focused_pane_in_both_presets() {
         for (keymap, down, up) in [
             (Keymap::Standard, KeyCode::Down, KeyCode::Up),
-            (Keymap::Vim, KeyCode::Char('j'), KeyCode::Char('k')),
         ] {
             let (dir, repo) = repo();
             for path in ["a.txt", "b.txt"] {
@@ -1090,7 +1075,7 @@ mod tests {
 
     #[test]
     fn theme_shortcut_cycles_and_preserves_the_review_and_repository() {
-        for keymap in [Keymap::Standard, Keymap::Vim] {
+        for keymap in [Keymap::Standard] {
             for mode in [DiffMode::Unified, DiffMode::SideBySide] {
                 let (dir, mut app) = app_with_hunks();
                 app.keymap = keymap;
@@ -1176,7 +1161,7 @@ mod tests {
 
     #[test]
     fn view_toggle_preserves_file_focus_source_patches_and_repository_contents() {
-        for keymap in [Keymap::Standard, Keymap::Vim] {
+        for keymap in [Keymap::Standard] {
             assert_view_toggle(keymap);
         }
     }

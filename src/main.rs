@@ -44,7 +44,6 @@ fn main() -> Result<()> {
                  Commit popup: Ctrl+S commit · Enter newline · Esc cancel.\n\
                  Worktree picker: Enter switch · Delete delete · r refresh · Esc close.\n\
                  Config: $XDG_CONFIG_HOME/diffy/config.toml (default ~/.config/diffy/config.toml).\n\
-                 Set keymap = \"vim\" for Vim-style keys; the default is \"standard\".\n\
                  Set theme = \"dracula\" to select one of 10 built-in themes.\n\
                  Set editor = \"nvim\" to override $EDITOR.\n\
                  Pull is fast-forward only. Staging/unstaging never changes working-tree files."
@@ -71,7 +70,6 @@ fn main() -> Result<()> {
     }
     let mut watcher = Watcher::new(&repo).context("Could not watch repository")?;
     let mut app = App::with_theme(repo, config.theme)?;
-    app.keymap = config.keymap;
 
     // Ratatui's panic hook and this guard both restore the terminal on exit.
     let _restore = RestoreTerminal;
@@ -225,7 +223,6 @@ mod tests {
         key(&mut app, KeyCode::Char('t'));
         assert_eq!(app.theme(), theme);
         app.focus = Focus::Diff;
-        app.keymap = keymap::Keymap::Vim;
         app.set_diff_mode(DiffMode::SideBySide);
         app.resize_diff(100, 8);
         app.scroll = 5;
@@ -237,7 +234,6 @@ mod tests {
         assert_eq!(app.repo.root, linked_repo.root);
         assert_eq!(app.repo.git_dir, linked_repo.git_dir);
         assert_eq!(app.branch, "linked");
-        assert_eq!(app.keymap, keymap::Keymap::Vim);
         assert_eq!(app.theme(), theme);
         assert!(
             app.view
