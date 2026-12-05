@@ -62,35 +62,24 @@ use `t` to switch themes without restarting.
 Names are case-sensitive. Unknown names report an error with the config path
 before the terminal UI starts. Custom themes and color overrides are not supported.
 
-Theme, keymap, and editor settings can be combined:
+Theme and keymap settings can be combined:
 
 ```toml
 theme = "github-light"
 keymap = "vim"
-editor = "nvim"
 ```
 
 ## Editor
 
-Set `editor` in the config file to choose an editor for diffy:
-
-```toml
-editor = "nvim"
-```
-
-For VS Code, use `editor = "code --wait"`. Restart diffy to apply your settings.
-
-The `editor` setting takes precedence over the `EDITOR` environment variable. When
-`editor` is omitted, diffy falls back to `EDITOR`, which you can set before launching:
+Set `EDITOR` before launching diffy, for example:
 
 ```sh
 export EDITOR=nvim
 ```
 
 Arguments and quoted executable paths are supported; shell expansions and pipelines
-are not evaluated. If neither setting is set, or the selected command is empty or
-invalid, diffy shows an error without leaving the interface. An invalid `editor`
-setting does not fall back to `EDITOR`.
+are not evaluated. If `EDITOR` is unset, empty, or invalid, diffy reports an error
+when you try to edit a file, without leaving the interface.
 
 Vim/Neovim, nano, Emacs, and other `+LINE` editors are supported, along with Helix,
 VS Code/VSCodium, Sublime Text, and Zed. The latter GUI editors receive `--wait`

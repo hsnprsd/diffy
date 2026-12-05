@@ -13,12 +13,12 @@ pub struct EditRequest {
 }
 
 impl EditRequest {
-    pub fn command(&self, root: &Path, configured_editor: Option<&str>) -> Result<Command> {
-        let editor = match configured_editor {
-            Some(editor) => editor.to_owned(),
-            None => env::var("EDITOR")
-                .context("Set editor in config or $EDITOR to the editor you want to use")?,
-        };
+    pub fn command(&self, root: &Path) -> Result<Command> {
+        let editor = env::var("EDITOR")
+            .context("Set the EDITOR environment variable to use an editor")?;
+        if editor.trim().is_empty() {
+            bail!("Set the EDITOR environment variable to use an editor");
+        }
         let path = root.join(&self.path);
         if !path
             .metadata()
@@ -94,7 +94,7 @@ mod tests {
     }
 
     #[test]
-    fn configured_editor_takes_precedence_and_otherwise_uses_editor_environment() {
+    fn editor_environment_is_required_when_opening_a_file() {
         // Isolate environment changes in subprocesses so parallel tests stay safe.
         const CHILD: &str = "DIFFY_TEST_EDITOR_CHILD";
         if env::var_os(CHILD).is_none() {
@@ -103,7 +103,7 @@ mod tests {
                 child
                     .args([
                         "--exact",
-                        "editor::tests::configured_editor_takes_precedence_and_otherwise_uses_editor_environment",
+                        "editor::tests::editor_environment_is_required_when_opening_a_file",
                         "--nocapture",
                     ])
                     .env(CHILD, "1");
@@ -123,19 +123,7 @@ mod tests {
             path: "a file.rs".into(),
             line: Some(42),
         };
-        let command = request.command(dir.path(), Some("nvim -f")).unwrap();
-        assert_eq!(command.get_program(), "nvim");
-        assert_eq!(command.get_current_dir(), Some(dir.path()));
-        assert_eq!(
-            command.get_args().collect::<Vec<_>>(),
-            [
-                std::ffi::OsStr::new("-f"),
-                std::ffi::OsStr::new("+42"),
-                dir.path().join("a file.rs").as_os_str(),
-            ]
-        );
-
-        let fallback = request.command(dir.path(), None);
+        let fallback = request.command(dir.path());
         match env::var("EDITOR").ok().as_deref() {
             Some("nano -w") => {
                 let command = fallback.unwrap();
@@ -151,25 +139,13 @@ mod tests {
             }
             editor => {
                 let expected = match editor {
-                    None => "Set editor in config or $EDITOR to the editor you want to use",
-                    Some("") => "Editor command is empty",
+                    None => "Set the EDITOR environment variable to use an editor",
+                    Some("") => "Set the EDITOR environment variable to use an editor",
                     Some("nano '") => "Invalid quoting in editor command",
                     _ => unreachable!(),
                 };
                 assert_eq!(fallback.unwrap_err().to_string(), expected);
             }
-        }
-        for (editor, expected) in [
-            ("", "Editor command is empty"),
-            ("nvim '", "Invalid quoting in editor command"),
-        ] {
-            assert_eq!(
-                request
-                    .command(dir.path(), Some(editor))
-                    .unwrap_err()
-                    .to_string(),
-                expected
-            );
         }
     }
 
